@@ -1,6 +1,6 @@
 const ROLES = { buyer: "kupec", seller: "prodajalec", admin: "administrator" };
 const CONDITIONS = { sealed: "zapečaten", new: "nov", used: "rabljen" };
-const STATUSES = { pending: "v pregledu", approved: "objavljen", rejected: "zavrnjen", reserved: "rezerviran", sold: "prodan" };
+const STATUSES = { pending: "v pregledu", approved: "objavljen", rejected: "zavrnjen", reserved: "rezerviran", sold: "prodan", withdrawn: "umaknjen" };
 const eur = new Intl.NumberFormat("sl-SI", { style: "currency", currency: "EUR" });
 
 const MENU = {

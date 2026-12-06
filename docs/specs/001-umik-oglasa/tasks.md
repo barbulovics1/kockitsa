@@ -14,7 +14,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T4** – Testi pytest za umik
   - Datoteke: `tests/test_oglasi.py`, `tests/test_iskanja.py` (skill `pisanje-testov`)
   - Končano, ko: sedem testov iz plan.md (SK-3, SK-4, SK-6, SK-7, SK-8) obstaja in `pytest` je zelen.
-- [ ] **T5** – Status »umaknjen« na frontendu
+- [x] **T5** – Status »umaknjen« na frontendu
   - Datoteke: `frontend/app.js` (`STATUSES`), `frontend/style.css` (`.withdrawn`)
   - Končano, ko: `badge("withdrawn")` prikaže »umaknjen« s sivo značko; `npm run lint` je uspešen.
 - [ ] **T6** – Gumb »Umakni oglas« s potrditvenim oknom
