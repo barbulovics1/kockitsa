@@ -78,6 +78,40 @@ V `.env` nastavite `TEST_DATABASE_URL` (glej `.env.example`) in ustvarite testno
     npm ci
     npm test
 
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **Claude Code** (model Claude Opus 5.5).
+
+### Zagon
+
+1. Namestite Claude Code: `curl -fsSL https://claude.ai/install.sh | bash` in se ob prvem zagonu prijavite z računom Claude.
+2. Ustvarite fine-grained GitHub token z dostopom samo do tega repozitorija (Contents, Pull requests, Issues: read/write; Actions: read) in ga nastavite kot okoljsko spremenljivko, na primer v `~/.zshrc`:
+   ```
+   export GITHUB_PERSONAL_ACCESS_TOKEN="<žeton>"
+   ```
+3. V korenu repozitorija aktivirajte okolje in zaženite agenta:
+   ```
+   source .venv/bin/activate
+   claude
+   ```
+   Ob prvem zagonu potrdite zaupanje mapi in strežnik MCP `github`. Ukaz `/mcp` pokaže stanje povezave.
+
+### Datoteke za agenta
+
+| Datoteka | Namen |
+|---|---|
+| `AGENTS.md` | glavna navodila: ukazi, struktura, konvencije, pravila, omejitve |
+| `CLAUDE.md` | za Claude Code samo uvozi `AGENTS.md` (`@AGENTS.md`) |
+| `.claude/settings.json` | dovoljenja (allow/ask/deny), privzeti način »manual« in hook |
+| `.claude/hooks/lint_po_urejanju.py` | po vsakem urejanju `.py` ali `.js` zažene Ruff oziroma ESLint |
+| `.claude/skills/nova-api-tocka/` | postopek za dodajanje končne točke API |
+| `.claude/skills/pisanje-testov/` | konvencije za teste pytest in Vitest |
+| `.claude/skills/specifikacija/` | tok spec → plan → tasks s predlogama |
+| `.mcp.json` | strežnik GitHub MCP (repozitorij, PR, issues, Actions); žeton iz okoljske spremenljivke |
+| `docs/specs/NNN-ime/` | specifikacije funkcionalnosti (`spec.md`, `plan.md`, `tasks.md`) |
+
+Lokalne nastavitve posameznika (`.claude/settings.local.json`) niso v repozitoriju.
+
 ## Dokumentacija
 
 1. [Zasnova rešitve](docs/01-zasnova-resitve.md)
