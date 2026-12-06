@@ -37,3 +37,10 @@ def test_brisanje_iskanja(kupec):
     iskanje = kupec.post("/searches", json={"set_id": 1, "max_price": "60", "conditions": ["new"]}).json()
     assert kupec.delete(f"/searches/{iskanje['id']}").status_code == 200
     assert kupec.get("/my/searches").json() == []
+
+
+def test_umaknjen_oglas_ni_med_ujemajocimi_oglasi(prodajalec, kupec, objavljen_oglas):
+    kupec.post("/searches", json={"set_id": 1, "max_price": "60", "conditions": ["new"]})
+    prodajalec.post(f"/listings/{objavljen_oglas}/withdraw")
+    assert kupec.get("/my/searches").json()[0]["matches"] == []
+    assert kupec.get("/my/searches/count").json()["count"] == 0

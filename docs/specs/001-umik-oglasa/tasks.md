@@ -11,7 +11,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T3** – Končna točka `POST /listings/{listing_id}/withdraw`
   - Datoteke: `backend/main.py` (skill `nova-api-tocka`)
   - Končano, ko: točka obstaja po vzoru `release` (vloga `seller`, `seller_id = %s`, `status IN ('pending', 'approved')`, `change()`) in `ruff check .` je uspešen.
-- [ ] **T4** – Testi pytest za umik
+- [x] **T4** – Testi pytest za umik
   - Datoteke: `tests/test_oglasi.py`, `tests/test_iskanja.py` (skill `pisanje-testov`)
   - Končano, ko: sedem testov iz plan.md (SK-3, SK-4, SK-6, SK-7, SK-8) obstaja in `pytest` je zelen.
 - [ ] **T5** – Status »umaknjen« na frontendu
