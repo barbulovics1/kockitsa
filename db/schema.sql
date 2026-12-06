@@ -24,7 +24,7 @@ CREATE TABLE listings (
     price            NUMERIC(10, 2) NOT NULL CHECK (price > 0),
     description      TEXT,
     status           TEXT NOT NULL DEFAULT 'pending'
-                     CHECK (status IN ('pending', 'approved', 'rejected', 'reserved', 'sold')),
+                     CHECK (status IN ('pending', 'approved', 'rejected', 'reserved', 'sold', 'withdrawn')),
     rejection_reason TEXT,
     created_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );

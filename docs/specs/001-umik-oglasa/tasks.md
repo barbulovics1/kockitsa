@@ -2,7 +2,7 @@
 
 Načrt: [plan.md](plan.md)
 
-- [ ] **T1** – Status `withdrawn` v omejitvi `CHECK` stolpca `listings.status`
+- [x] **T1** – Status `withdrawn` v omejitvi `CHECK` stolpca `listings.status`
   - Datoteke: `db/schema.sql` (potrjeno v »Odločitve po pregledu«, točka 1)
   - Končano, ko: `schema.sql` vsebuje `'withdrawn'` in obstoječi `pytest` je zelen.
 - [ ] **T2** – Posodobitev lokalne razvojne baze z `ALTER TABLE` iz plan.md
