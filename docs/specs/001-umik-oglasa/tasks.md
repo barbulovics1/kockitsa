@@ -23,7 +23,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T7** – Splošna pomožna funkcija za nalaganje strani v testih Vitest
   - Datoteke: nova datoteka v `tests/frontend/` (npr. `stran.js`)
   - Končano, ko: funkcija naloži poljubno `frontend/<stran>.html`, nadomesti `fetch` in izvede `app.js` ter vgrajeni skript strani prek `new Function`; obstoječi `npm test` ostane zelen.
-- [ ] **T8** – Testi Vitest za stran »Moji oglasi«
+- [x] **T8** – Testi Vitest za stran »Moji oglasi«
   - Datoteke: `tests/frontend/moji-oglasi.test.js`
   - Končano, ko: štirje testi iz plan.md (SK-1, SK-2, SK-3, SK-5) uporabljajo pomožno funkcijo iz T7 in `npm test` je zelen.
 - [ ] **T9** – Opis testiranja strani v skillu
