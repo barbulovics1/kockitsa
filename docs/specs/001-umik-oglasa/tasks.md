@@ -8,7 +8,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T2** – Posodobitev lokalne razvojne baze z `ALTER TABLE` iz plan.md
   - Datoteke: brez (ukaz `docker compose exec db psql -U kockitsa -d kockitsa -c "…"`; zahteva dovoljenje za `docker compose`)
   - Končano, ko: `\d listings` v razvojni bazi pokaže omejitev z `'withdrawn'`; obstoječi podatki ostanejo.
-- [ ] **T3** – Končna točka `POST /listings/{listing_id}/withdraw`
+- [x] **T3** – Končna točka `POST /listings/{listing_id}/withdraw`
   - Datoteke: `backend/main.py` (skill `nova-api-tocka`)
   - Končano, ko: točka obstaja po vzoru `release` (vloga `seller`, `seller_id = %s`, `status IN ('pending', 'approved')`, `change()`) in `ruff check .` je uspešen.
 - [ ] **T4** – Testi pytest za umik

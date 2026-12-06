@@ -282,6 +282,17 @@ def release(listing_id: int, request: Request):
     )
 
 
+@app.post("/listings/{listing_id}/withdraw")
+def withdraw(listing_id: int, request: Request):
+    seller_id = user(request, "seller")
+    change(
+        "UPDATE listings "
+        "SET status = 'withdrawn' "
+        "WHERE id = %s AND seller_id = %s AND status IN ('pending', 'approved')",
+        (listing_id, seller_id),
+    )
+
+
 @app.post("/searches", status_code=201)
 def create_search(search: SearchIn, request: Request):
     buyer_id = user(request, "buyer")
