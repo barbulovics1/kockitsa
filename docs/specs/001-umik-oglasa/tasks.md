@@ -32,7 +32,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T10** – Posodobitev dokumentacije
   - Datoteke: `docs/02-funkcionalnosti-in-obseg.md`, `docs/03-podatkovni-model.md`, `docs/05-uporabniske-zgodbe.md` (US-16), `docs/adr/0009-pravila-delovnega-procesa-v-backendu.md`
   - Končano, ko: umik je povsod opisan kot status »umaknjen« iz »v pregledu« ali »objavljen«; diagram življenjskega cikla vsebuje nove prehode.
-- [ ] **T11** – Pojasnilo statusnih kod v AGENTS.md **[potrditev]**
+- [x] **T11** – Pojasnilo statusnih kod v AGENTS.md **[potrditev]**
   - Datoteke: `AGENTS.md` (razdelek »Konvencije«, alineja »Statusne kode«)
   - Končano, ko: uporabnik potrdi prikazano besedilo (403 = napačna vloga ali lasten oglas pri rezervaciji; tuj ali neobstoječ oglas = 409, da odgovor ne razkrije obstoja oglasa) in je zapisano.
 
@@ -40,6 +40,6 @@ Po vsaki zaključeni nalogi kratek commit (`feat: …`, `test: …`, `docs: …`
 
 ## Končno preverjanje
 
-- [ ] `ruff check . && npm run lint && pytest && npm test` je uspešen
-- [ ] Vsi sprejemni kriteriji iz spec.md so v plan.md pokriti s testom ali ročnim preverjanjem
+- [x] `ruff check . && npm run lint && pytest && npm test` je uspešen
+- [x] Vsi sprejemni kriteriji iz spec.md so v plan.md pokriti s testom ali ročnim preverjanjem
 - [ ] Ročno preverjanje v brskalniku: umik oglasa v pregledu in objavljenega oglasa, preklic potrditvenega okna
