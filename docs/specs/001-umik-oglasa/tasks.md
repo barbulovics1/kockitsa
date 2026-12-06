@@ -29,7 +29,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T9** – Opis testiranja strani v skillu
   - Datoteke: `.claude/skills/pisanje-testov/SKILL.md`
   - Končano, ko: skill kratko opiše, kdaj in kako uporabiti pomožno funkcijo iz T7.
-- [ ] **T10** – Posodobitev dokumentacije
+- [x] **T10** – Posodobitev dokumentacije
   - Datoteke: `docs/02-funkcionalnosti-in-obseg.md`, `docs/03-podatkovni-model.md`, `docs/05-uporabniske-zgodbe.md` (US-16), `docs/adr/0009-pravila-delovnega-procesa-v-backendu.md`
   - Končano, ko: umik je povsod opisan kot status »umaknjen« iz »v pregledu« ali »objavljen«; diagram življenjskega cikla vsebuje nove prehode.
 - [ ] **T11** – Pojasnilo statusnih kod v AGENTS.md **[potrditev]**
