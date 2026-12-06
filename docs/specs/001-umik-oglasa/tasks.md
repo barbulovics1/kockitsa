@@ -5,7 +5,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T1** – Status `withdrawn` v omejitvi `CHECK` stolpca `listings.status`
   - Datoteke: `db/schema.sql` (potrjeno v »Odločitve po pregledu«, točka 1)
   - Končano, ko: `schema.sql` vsebuje `'withdrawn'` in obstoječi `pytest` je zelen.
-- [ ] **T2** – Posodobitev lokalne razvojne baze z `ALTER TABLE` iz plan.md
+- [x] **T2** – Posodobitev lokalne razvojne baze z `ALTER TABLE` iz plan.md
   - Datoteke: brez (ukaz `docker compose exec db psql -U kockitsa -d kockitsa -c "…"`; zahteva dovoljenje za `docker compose`)
   - Končano, ko: `\d listings` v razvojni bazi pokaže omejitev z `'withdrawn'`; obstoječi podatki ostanejo.
 - [ ] **T3** – Končna točka `POST /listings/{listing_id}/withdraw`
