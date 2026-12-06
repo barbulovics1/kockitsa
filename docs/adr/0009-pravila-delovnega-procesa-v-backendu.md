@@ -2,7 +2,7 @@
 
 ## Kontekst in problem
 
-Oglas prehaja med statusi (`pending`, `approved`, `rejected`, `reserved`, `sold`), iskanje pa se zaključi, ko prodajalec potrdi prodajo kompleta kupcu, ki je iskanje shranil. Vsak prehod lahko izvede samo določena vloga in samo iz določenega statusa. Odločiti se je treba, kje se ta pravila preverjajo.
+Oglas prehaja med statusi (`pending`, `approved`, `rejected`, `reserved`, `sold`, `withdrawn`), iskanje pa se zaključi, ko prodajalec potrdi prodajo kompleta kupcu, ki je iskanje shranil. Vsak prehod lahko izvede samo določena vloga in samo iz določenega statusa. Odločiti se je treba, kje se ta pravila preverjajo.
 
 ## Obravnavane možnosti
 

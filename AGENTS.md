@@ -6,6 +6,8 @@ prodajalec potrdi prodajo. Kupec lahko shrani iskanje kompleta. Vse besedilo za 
 ## Ukazi
 
 Ukazi so za macOS/Linux (zsh/bash) in se izvedejo v korenu repozitorija z aktivnim okoljem `.venv`.
+Claude Code teče v že aktivnem okolju `.venv`, zato ukazov ne začenjaj s `source .venv/bin/activate`; ukazi s
+seznama `allow` se tako izvedejo brez vprašanja.
 
 | Namen | Ukaz |
 |---|---|
@@ -61,8 +63,10 @@ požene iste ukaze in mora ostati zelen.
 - **Backend:** brez ORM, samo SQL s parametri `%s` (nikoli f-string z vnosom uporabnika). SQL razdeli na vrstice po
   stavkih (`SELECT … `, `FROM … `, `WHERE … `). Vlogo in prijavo preveri z `user(request, "seller")`, prehod statusa z
   enim `UPDATE … WHERE id = %s AND status = …` (prek `change()`), da je prehod atomaren.
-- **Statusne kode:** 401 neprijavljen, 403 napačna vloga ali lasten oglas, 404 ne obstaja, 409 prehod ni dovoljen,
-  422 neveljavni podatki (Pydantic). Besedilo napake v `HTTPException` je slovensko in prikazljivo uporabniku.
+- **Statusne kode:** 401 neprijavljen, 403 napačna vloga ali lasten oglas pri rezervaciji, 404 ne obstaja,
+  409 prehod ni dovoljen, 422 neveljavni podatki (Pydantic). Dejanje nad tujim ali neobstoječim oglasom vrne 409
+  (ne 403 ali 404), da odgovor ne razkrije, ali oglas obstaja – pogoj za lastnika je v `WHERE` istega `UPDATE`
+  (`sell`, `release`, `withdraw`). Besedilo napake v `HTTPException` je slovensko in prikazljivo uporabniku.
 - **Pravila preverja backend** (ADR-0009). Frontend gumb samo skrije, kadar dejanje ni dovoljeno.
 - **Frontend:** brez knjižnic in ogrodij (ADR-0002). Elemente ustvarjaj z `el()`, klice API z `api()`, sporočila s `toast()`.
   Nov status dodaj v `STATUSES` v `app.js` in barvo značke v `style.css`.
@@ -70,6 +74,8 @@ požene iste ukaze in mora ostati zelen.
   v slovenščini, fiksture `prodajalec`, `kupec`, `admin`, `objavljen_oglas` iz `conftest.py`.
 - **Git:** delo v ločeni veji (`feature/…`, `docs/…`, `ci/…`, `agent/…`), v `main` samo prek pull requesta.
   Commit sporočila: `feat: …`, `fix: …`, `test: …`, `docs: …`, `chore: …`.
+- **Urejanje datotek:** datoteke spreminjaj samo z orodjema Edit in Write, ne z bashem (`cat >>`, `sed -i`, `echo >`),
+  ker se hook za lint zažene samo po Edit/Write.
 
 ## Skilli
 

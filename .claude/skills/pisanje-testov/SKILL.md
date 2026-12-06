@@ -46,15 +46,34 @@ def test_<pravilo>(prodajalec, objavljen_oglas):
     assert prodajalec.get("/my/listings").json()[0]["status"] == "<nov_status>"
 ```
 
+**Uvozi:** dodatnega uporabnika ustvari s `from conftest import nov_uporabnik`, neprijavljenega odjemalca s
+`TestClient(app)` (`from fastapi.testclient import TestClient`, `from backend.main import app`). Uvoze dodaj v istem
+urejanju kot kodo, ki jih uporablja – hook z `ruff --fix` sicer neuporabljene uvoze takoj odstrani.
+
 **Zagon:** `pytest` ali en test `pytest tests/test_oglasi.py -k umik`. Potrebna je testna baza
 (glej AGENTS.md). Če `pytest` javi napako povezave, baza ne teče – reci uporabniku, naj zažene `docker compose up -d`.
 
 ## Frontend (Vitest)
 
-**Kje:** `tests/frontend/*.test.js`, okolje jsdom. Testira se `frontend/app.js` (glava, meni, prevodi, pomožne funkcije).
+**Kje:** `tests/frontend/*.test.js`, okolje jsdom. Testi za `frontend/app.js` (glava, meni, prevodi) so v `app.test.js`,
+testi posamezne strani pa v `tests/frontend/<stran>.test.js` (npr. `moji-oglasi.test.js`).
 
-Pomožna funkcija `naloziStran(odgovori, { stran, vloge, prijava })` v `app.test.js` naloži stran z lažnimi
-odgovori backenda: `{ "/me": [200, { name: "Miha", role: "seller" }] }`. Neznan URL vrne 404.
+Pomožna funkcija `naloziStran(odgovori, { stran, vloge, prijava })` v `app.test.js` uvozi samo `app.js` in naloži
+glavo strani z lažnimi odgovori backenda: `{ "/me": [200, { name: "Miha", role: "seller" }] }`. Neznan URL vrne 404.
+
+**Koda strani** (`<script>` na dnu datoteke HTML) se testira s splošno funkcijo `naloziStran(stran, odgovori)` iz
+`tests/frontend/stran.js`. Ta naloži `frontend/<stran>`, zamenja `fetch` z `vi.fn()` in vse skripte strani
+(`app.js` in vgrajeni skript) izvede skupaj prek `new Function`, tako da vidijo iste funkcije kot v brskalniku.
+Ključ odgovora je `"METODA url"` ali samo `url`, npr. `"POST /listings/7/withdraw": [200, null]`. Funkcija vrne lažni
+`fetch` za preverjanje poslanih zahtevkov. Počakaj na izris z `vi.waitFor(…)`, `confirm` in podobne globale nadomesti
+z `vi.stubGlobal(…)` in jih po testu povrni z `vi.unstubAllGlobals()`.
+
+```js
+import { naloziStran } from "./stran.js";
+
+const fetch = naloziStran("moji-oglasi.html", { "/me": [200, { name: "Miha", role: "seller" }], "/my/listings": [200, []] });
+await vi.waitFor(() => expect(document.querySelector("#mine tr")).not.toBeNull());
+```
 
 Imena testov so slovenski stavki: `test("prodajalec vidi svoj meni ter ime in vlogo", …)`.
 Teste združuj z `describe("<področje>", …)`.

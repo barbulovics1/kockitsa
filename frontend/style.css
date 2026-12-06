@@ -55,6 +55,7 @@ td.empty { padding: 40px; text-align: center; color: var(--muted); }
 .reserved { background: #fb850033; color: var(--orange); }
 .sold { background: #8ecae633; color: var(--sky); }
 .rejected { background: var(--red); color: var(--sky); }
+.withdrawn { background: var(--line); color: var(--muted); }
 
 #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 20; padding: 10px 18px; border-radius: 10px; background: var(--teal); color: var(--navy); font-weight: 600; }
 #toast.error { background: var(--red); color: var(--sky); }

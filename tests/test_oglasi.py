@@ -1,3 +1,10 @@
+import pytest
+from conftest import nov_uporabnik
+from fastapi.testclient import TestClient
+
+from backend.main import app
+
+
 def test_oglas_lahko_odda_samo_prodajalec(kupec):
     odgovor = kupec.post("/listings", json={"set_id": 1, "condition": "new", "price": "50"})
     assert odgovor.status_code == 403
@@ -72,3 +79,59 @@ def test_prodajo_potrdi_samo_lastnik_oglasa(kupec, admin, objavljen_oglas):
     assert admin.post(f"/listings/{objavljen_oglas}/sell").status_code == 403
     kupec.put("/me/role", json={"role": "seller"})
     assert kupec.post(f"/listings/{objavljen_oglas}/sell").status_code == 409
+
+
+def test_prodajalec_umakne_oglas_v_pregledu(prodajalec):
+    oglas = prodajalec.post("/listings", json={"set_id": 1, "condition": "new", "price": "50"}).json()["id"]
+    assert prodajalec.post(f"/listings/{oglas}/withdraw").status_code == 200
+    assert prodajalec.get("/my/listings").json()[0]["status"] == "withdrawn"
+
+
+def test_prodajalec_umakne_objavljen_oglas(prodajalec, objavljen_oglas):
+    assert prodajalec.post(f"/listings/{objavljen_oglas}/withdraw").status_code == 200
+    assert prodajalec.get("/my/listings").json()[0]["status"] == "withdrawn"
+    assert prodajalec.get("/listings").json() == []
+
+
+def test_umaknjen_oglas_ni_med_oglasi_v_pregledu(prodajalec, admin):
+    oglas = prodajalec.post("/listings", json={"set_id": 1, "condition": "new", "price": "50"}).json()["id"]
+    prodajalec.post(f"/listings/{oglas}/withdraw")
+    assert admin.get("/admin/listings").json() == []
+
+
+def test_umaknjenega_oglasa_ni_mogoce_odobriti_rezervirati_ali_znova_umakniti(prodajalec, kupec, admin):
+    v_pregledu = prodajalec.post("/listings", json={"set_id": 1, "condition": "new", "price": "50"}).json()["id"]
+    objavljen = prodajalec.post("/listings", json={"set_id": 2, "condition": "new", "price": "50"}).json()["id"]
+    admin.post(f"/listings/{objavljen}/approve")
+    prodajalec.post(f"/listings/{v_pregledu}/withdraw")
+    prodajalec.post(f"/listings/{objavljen}/withdraw")
+    assert admin.post(f"/listings/{v_pregledu}/approve").status_code == 409
+    assert admin.post(f"/listings/{v_pregledu}/reject", json={"reason": "Ni opisa"}).status_code == 409
+    assert kupec.post(f"/listings/{objavljen}/reserve").status_code == 409
+    assert prodajalec.post(f"/listings/{objavljen}/withdraw").status_code == 409
+    assert {o["status"] for o in prodajalec.get("/my/listings").json()} == {"withdrawn"}
+
+
+@pytest.mark.parametrize("status", ["reserved", "sold", "rejected"])
+def test_rezerviranega_prodanega_ali_zavrnjenega_oglasa_ni_mogoce_umakniti(status, prodajalec, kupec, admin):
+    oglas = prodajalec.post("/listings", json={"set_id": 1, "condition": "new", "price": "50"}).json()["id"]
+    if status == "rejected":
+        admin.post(f"/listings/{oglas}/reject", json={"reason": "Ni opisa"})
+    else:
+        admin.post(f"/listings/{oglas}/approve")
+        kupec.post(f"/listings/{oglas}/reserve")
+        if status == "sold":
+            prodajalec.post(f"/listings/{oglas}/sell")
+    odgovor = prodajalec.post(f"/listings/{oglas}/withdraw")
+    assert odgovor.status_code == 409
+    assert odgovor.json()["detail"] == "Oglas ne obstaja ali dejanje ni dovoljeno"
+    assert prodajalec.get("/my/listings").json()[0]["status"] == status
+
+
+def test_oglas_lahko_umakne_samo_lastnik(prodajalec, kupec, admin, objavljen_oglas):
+    drug_prodajalec = nov_uporabnik("drugi", "seller")
+    assert drug_prodajalec.post(f"/listings/{objavljen_oglas}/withdraw").status_code == 409
+    assert kupec.post(f"/listings/{objavljen_oglas}/withdraw").status_code == 403
+    assert admin.post(f"/listings/{objavljen_oglas}/withdraw").status_code == 403
+    assert TestClient(app).post(f"/listings/{objavljen_oglas}/withdraw").status_code == 401
+    assert prodajalec.get("/my/listings").json()[0]["status"] == "approved"

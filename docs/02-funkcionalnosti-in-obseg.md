@@ -26,24 +26,27 @@ Objavljene oglase in strani kompletov lahko pregleduje vsak, tudi neprijavljen o
 | 8 | Pregled lastnih rezervacij in nakupov | Kupec vidi oglase, ki jih je rezerviral ali kupil, z njihovim statusom in e-poštnim naslovom prodajalca. | kupec | |
 | 9 | Stran kompleta s primerjavo cen | Za izbrani komplet so prikazani podatki iz kataloga in vsi objavljeni oglasi zanj, razvrščeni po ceni. | vsi obiskovalci | |
 | 10 | Filtriranje oglasov | Obiskovalec objavljene oglase filtrira po temi kompleta, stanju in ceni. | vsi obiskovalci | |
-| 11 | Umik oglasa | Prodajalec izbriše svoj oglas, dokler ta ni rezerviran ali prodan. | prodajalec | |
+| 11 | Umik oglasa | Prodajalec umakne svoj oglas s statusom »v pregledu« ali »objavljen«. Oglas dobi status »umaknjen«, ni več javno viden in ga ni mogoče znova objaviti. | prodajalec | |
 | 12 | Upravljanje kataloga kompletov | Administrator doda nov komplet ali popravi podatke obstoječega. V prvi različici katalog napolni skripta. | administrator | |
 | 13 | Preklic rezervacije | Kupec na seznamu svojih rezervacij prekliče rezervacijo. Oglas je znova »objavljen«. | kupec | |
 
 ## Življenjski cikel oglasa
 
-Funkcionalnosti 2–5 skupaj sestavljajo delovni proces, v katerem sodelujejo vse tri vloge. Oglas ima vedno natanko en status:
+Funkcionalnosti 2–5 in 11 skupaj sestavljajo delovni proces, v katerem sodelujejo vse tri vloge. Oglas ima vedno natanko en status:
 
 ```mermaid
 stateDiagram-v2
     [*] --> v_pregledu: prodajalec odda oglas
     v_pregledu --> objavljen: administrator odobri
     v_pregledu --> zavrnjen: administrator zavrne
+    v_pregledu --> umaknjen: prodajalec umakne
     objavljen --> rezerviran: kupec rezervira
+    objavljen --> umaknjen: prodajalec umakne
     rezerviran --> prodan: prodajalec potrdi prodajo
     rezerviran --> objavljen: prodajalec sprosti ali kupec prekliče rezervacijo
     zavrnjen --> [*]
     prodan --> [*]
+    umaknjen --> [*]
 ```
 
 Pravila:
@@ -56,7 +59,8 @@ Pravila:
 - Rezervacija nima roka veljavnosti: velja, dokler je prodajalec ne sprosti ali kupec ne prekliče.
 - Kupec ne more rezervirati oglasa, ki ga je sam oddal (kot prodajalec, pred zamenjavo vloge).
 - Oddanega oglasa ni mogoče urejati, ker bi sprememba cene ali opisa obšla pregled. Prodajalec ga lahko umakne in odda novega; tudi po zavrnitvi odda nov oglas.
-- Umik oglasa ni status: oglas se izbriše. Mogoč je, dokler oglas ni rezerviran ali prodan.
+- Umik oglasa je status »umaknjen«; oglas se ne izbriše in ga prodajalec še vedno vidi med svojimi oglasi. Oglas lahko umakne samo prodajalec, ki ga je oddal, in samo iz statusa »v pregledu« ali »objavljen«. Rezerviran oglas mora najprej sprostiti, zavrnjenega ali prodanega oglasa ni mogoče umakniti.
+- Umika ni mogoče razveljaviti: umaknjenega oglasa ni mogoče odobriti, rezervirati ali znova umakniti.
 - Pravila preverja backend.
 
 ## Iskanje kompleta

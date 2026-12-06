@@ -51,6 +51,7 @@ Vrednosti polja `status`:
 | `rejected` | zavrnjen |
 | `reserved` | rezerviran |
 | `sold` | prodan |
+| `withdrawn` | umaknjen |
 
 ### Iskanje (`searches`)
 

@@ -19,6 +19,7 @@
 | US-13 | 7 – Iskanje kompleta z ujemanjem oglasov | kupec |
 | US-14 | 7 – Iskanje kompleta z ujemanjem oglasov | kupec |
 | US-15 | 7 – Iskanje kompleta z ujemanjem oglasov | kupec |
+| US-16 | 2 – Oddaja oglasa v pregled | prodajalec |
 
 ## US-01 – Registracija
 
@@ -238,3 +239,22 @@ Acceptance criteria:
 3. Ko prodajalec potrdi prodajo oglasa za isti komplet temu kupcu, dobi kupčevo aktivno iskanje za ta komplet status »izpolnjeno«, ujemajoči oglasi pa pri njem niso več prikazani.
 4. Kupec lahko aktivno iskanje izbriše z gumbom »Izbriši iskanje«; izbrisano iskanje ni več prikazano.
 5. Najvišje cene in sprejemljivih stanj iskanja ne vidi nihče razen kupca, ki je iskanje shranil.
+
+## US-16 – Umik oglasa
+
+> **Kot** prodajalec **želim** umakniti svoj oglas, ki še čaka na pregled ali je že objavljen, **da** ga ne ponujam več, kadar sem komplet prodal drugje ali si premislil.
+
+- **Povezana funkcionalnost:** 2 – Oddaja oglasa v pregled
+- **Uporabniška vloga:** prodajalec
+- **Specifikacija:** [docs/specs/001-umik-oglasa/spec.md](specs/001-umik-oglasa/spec.md)
+
+Acceptance criteria:
+
+1. Na seznamu »Moji oglasi« je gumb »Umakni oglas« prikazan samo pri oglasih s statusom »v pregledu« ali »objavljen«.
+2. Pred umikom se prikaže potrditveno okno »Ali res želite umakniti oglas?«; če prodajalec ne potrdi, se nič ne spremeni.
+3. Po umiku dobi oglas nov status »umaknjen« in prikaže se sporočilo »Oglas je umaknjen.«
+4. Umaknjen oglas ni prikazan na seznamu objavljenih oglasov, med oglasi v pregledu pri administratorju in med ujemajočimi oglasi kupčevih iskanj.
+5. Prodajalec umaknjen oglas še vedno vidi na seznamu »Moji oglasi« s statusom »umaknjen«, brez gumbov za dejanja.
+6. Umika ni mogoče razveljaviti; umaknjenega oglasa ni mogoče odobriti, rezervirati ali znova umakniti – tak zahtevek backend zavrne.
+7. Oglasa s statusom »rezerviran«, »prodan« ali »zavrnjen« ni mogoče umakniti; backend zahtevek zavrne s sporočilom »Oglas ne obstaja ali dejanje ni dovoljeno«. Rezerviran oglas mora prodajalec najprej sprostiti.
+8. Oglas lahko umakne samo prodajalec, ki ga je oddal; zahtevek drugega prodajalca, kupca ali administratorja backend zavrne.
