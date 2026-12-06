@@ -22,3 +22,6 @@ node_modules/
 coverage.xml
 coverage-backend/
 coverage-frontend/
+
+# Lokalne nastavitve agenta
+.claude/settings.local.json
