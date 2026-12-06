@@ -42,4 +42,4 @@ Po vsaki zaključeni nalogi kratek commit (`feat: …`, `test: …`, `docs: …`
 
 - [x] `ruff check . && npm run lint && pytest && npm test` je uspešen
 - [x] Vsi sprejemni kriteriji iz spec.md so v plan.md pokriti s testom ali ročnim preverjanjem
-- [ ] Ročno preverjanje v brskalniku: umik oglasa v pregledu in objavljenega oglasa, preklic potrditvenega okna
+- [x] Ročno preverjanje v brskalniku: umik oglasa v pregledu in objavljenega oglasa, preklic potrditvenega okna
