@@ -26,7 +26,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T8** – Testi Vitest za stran »Moji oglasi«
   - Datoteke: `tests/frontend/moji-oglasi.test.js`
   - Končano, ko: štirje testi iz plan.md (SK-1, SK-2, SK-3, SK-5) uporabljajo pomožno funkcijo iz T7 in `npm test` je zelen.
-- [ ] **T9** – Opis testiranja strani v skillu
+- [x] **T9** – Opis testiranja strani v skillu
   - Datoteke: `.claude/skills/pisanje-testov/SKILL.md`
   - Končano, ko: skill kratko opiše, kdaj in kako uporabiti pomožno funkcijo iz T7.
 - [ ] **T10** – Posodobitev dokumentacije
