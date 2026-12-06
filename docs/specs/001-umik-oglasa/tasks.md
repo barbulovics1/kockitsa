@@ -17,7 +17,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T5** – Status »umaknjen« na frontendu
   - Datoteke: `frontend/app.js` (`STATUSES`), `frontend/style.css` (`.withdrawn`)
   - Končano, ko: `badge("withdrawn")` prikaže »umaknjen« s sivo značko; `npm run lint` je uspešen.
-- [ ] **T6** – Gumb »Umakni oglas« s potrditvenim oknom
+- [x] **T6** – Gumb »Umakni oglas« s potrditvenim oknom
   - Datoteke: `frontend/moji-oglasi.html`
   - Končano, ko: gumb je prikazan samo pri `pending` in `approved`, `confirm("Ali res želite umakniti oglas?")` pred zahtevkom, po uspehu toast »Oglas je umaknjen.« in ponovno nalaganje seznama.
 - [ ] **T7** – Splošna pomožna funkcija za nalaganje strani v testih Vitest

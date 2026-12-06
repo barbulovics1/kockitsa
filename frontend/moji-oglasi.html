@@ -25,6 +25,28 @@
             load();
         }
 
+        function withdraw(l) {
+            if (confirm("Ali res želite umakniti oglas?")) {
+                act(`/listings/${l.id}/withdraw`, "Oglas je umaknjen.");
+            }
+        }
+
+        // gumbi samo za statuse, pri katerih backend dejanje dovoli
+        function actions(l) {
+            if (l.status === "reserved") {
+                return el("div", { className: "actions" },
+                    el("button", { className: "btn small", textContent: "Potrdi prodajo",
+                        onclick: () => act(`/listings/${l.id}/sell`, "Prodaja je potrjena.") }),
+                    el("button", { className: "btn ghost small", textContent: "Sprosti rezervacijo",
+                        onclick: () => act(`/listings/${l.id}/release`, "Rezervacija je sproščena.") }));
+            }
+            if (l.status === "pending" || l.status === "approved") {
+                return el("div", { className: "actions" },
+                    el("button", { className: "btn ghost small", textContent: "Umakni oglas", onclick: () => withdraw(l) }));
+            }
+            return "";
+        }
+
         async function load() {
             const { ok, data } = await api("GET", "/my/listings");
             if (!ok) {
@@ -40,11 +62,7 @@
                     el("a", { href: `mailto:${l.buyer_email}`, textContent: l.buyer_email })] : [])),
                 el("td", { textContent: l.rejection_reason ?? "" }),
                 el("td", { textContent: new Date(l.created_at).toLocaleString("sl-SI") }),
-                el("td", {}, l.status === "reserved" ? el("div", { className: "actions" },
-                    el("button", { className: "btn small", textContent: "Potrdi prodajo",
-                        onclick: () => act(`/listings/${l.id}/sell`, "Prodaja je potrjena.") }),
-                    el("button", { className: "btn ghost small", textContent: "Sprosti rezervacijo",
-                        onclick: () => act(`/listings/${l.id}/release`, "Rezervacija je sproščena.") })) : ""))));
+                el("td", {}, actions(l)))));
             if (!data.length) {
                 tbody.append(el("tr", {}, el("td", { colSpan: 8, className: "empty" },
                     "Nimate še oglasov. ", el("a", { href: "oddaj.html", textContent: "Oddaj oglas" }))));
