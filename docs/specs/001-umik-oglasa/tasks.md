@@ -20,7 +20,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T6** – Gumb »Umakni oglas« s potrditvenim oknom
   - Datoteke: `frontend/moji-oglasi.html`
   - Končano, ko: gumb je prikazan samo pri `pending` in `approved`, `confirm("Ali res želite umakniti oglas?")` pred zahtevkom, po uspehu toast »Oglas je umaknjen.« in ponovno nalaganje seznama.
-- [ ] **T7** – Splošna pomožna funkcija za nalaganje strani v testih Vitest
+- [x] **T7** – Splošna pomožna funkcija za nalaganje strani v testih Vitest
   - Datoteke: nova datoteka v `tests/frontend/` (npr. `stran.js`)
   - Končano, ko: funkcija naloži poljubno `frontend/<stran>.html`, nadomesti `fetch` in izvede `app.js` ter vgrajeni skript strani prek `new Function`; obstoječi `npm test` ostane zelen.
 - [ ] **T8** – Testi Vitest za stran »Moji oglasi«
