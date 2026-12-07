@@ -2,14 +2,14 @@
 
 Načrt: [plan.md](plan.md)
 
-- [ ] **T1** – Filtri v končni točki `GET /listings`
+- [x] **T1** – Filtri v končni točki `GET /listings`
   - Datoteke: `backend/main.py` (skill `nova-api-tocka`)
   - Končano, ko: `approved_listings` sprejme neobvezne `theme`, `condition` (`Literal`), `min_price` in `max_price`
     (`Query(None, gt=0, max_digits=10, decimal_places=2)`); prazen `theme` šteje kot neizpolnjen; pri
     `min_price > max_price` vrne `HTTPException(422, "Najnižja cena ne sme biti višja od najvišje.")`; SQL je statičen
     niz s pogoji `(%s::… IS NULL OR …)` in ohrani `l.status = 'approved'`; brez parametrov je odgovor enak kot doslej;
     `ruff check .` je uspešen.
-- [ ] **T2** – Končna točka `GET /listings/themes`
+- [x] **T2** – Končna točka `GET /listings/themes`
   - Datoteke: `backend/main.py` (skill `nova-api-tocka`)
   - Končano, ko: točka brez prijave vrne seznam nizov `SELECT DISTINCT s.theme … WHERE l.status = 'approved' ORDER BY s.theme`;
     `ruff check .` je uspešen.
