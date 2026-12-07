@@ -16,7 +16,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T3** – Testi pytest za filtre in teme
   - Datoteke: `tests/test_filtri.py` (nova; skill `pisanje-testov`)
   - Končano, ko: enajst testov iz plan.md (SK-2, SK-3, SK-4, SK-7, SK-8) obstaja in `pytest` je zelen.
-- [ ] **T4** – Slog obrazca s filtri
+- [x] **T4** – Slog obrazca s filtri
   - Datoteke: `frontend/style.css`
   - Končano, ko: razred `.filters` postavi polja in gumba vodoravno s prelomom na ozkem zaslonu (`flex-wrap`),
     oznake so oblikovane kot pri `.form label`.
