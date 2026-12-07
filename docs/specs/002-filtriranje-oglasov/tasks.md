@@ -51,5 +51,5 @@ Po vsaki zaključeni nalogi kratek commit (`feat: …`, `test: …`, `docs: …`
 
 - [x] `ruff check . && npm run lint && pytest && npm test` je uspešen
 - [x] Vsi sprejemni kriteriji iz spec.md so v plan.md pokriti s testom ali ročnim preverjanjem
-- [ ] Ročno preverjanje v brskalniku: filtriranje po vsakem polju in kombinaciji, neveljavne cene, »Počisti filtre«,
+- [x] Ročno preverjanje v brskalniku: filtriranje po vsakem polju in kombinaciji, neveljavne cene, »Počisti filtre«,
       rezervacija s filtriranega seznama (kot kupec) in prikaz filtrov neprijavljenemu obiskovalcu
