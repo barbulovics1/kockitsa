@@ -43,6 +43,7 @@ požene iste ukaze in mora ostati zelen.
   koda posamezne strani je v `<script>` na dnu njene datoteke HTML.
 - `tests/` – testi pytest (`conftest.py` s fiksturami), `tests/frontend/` – testi Vitest (jsdom).
 - `seed/seed.py` – katalog kompletov iz Brickset API in administratorski račun.
+- `mcp-server/` – lasten strežnik MCP (`server.py`), ki kliče REST API backenda; opis v `mcp-server/README.md`.
 - `docs/` – projektna dokumentacija, `docs/adr/` – arhitekturne odločitve, `docs/specs/` – specifikacije novih funkcionalnosti.
 - `.claude/` – nastavitve, hooki in skilli za agenta; `.mcp.json` – strežniki MCP.
 
@@ -110,7 +111,11 @@ Omejitve so nastavljene v `.claude/settings.json` (Claude Code jih uveljavi samo
 
 ## MCP
 
-`.mcp.json` vsebuje strežnik **GitHub** (oddaljeni strežnik GitHub MCP). Žeton se prebere iz okoljske spremenljivke
-`GITHUB_PERSONAL_ACCESS_TOKEN`, ki ni v repozitoriju. Uporabljaj ga za branje issuejev, odpiranje pull requestov
-in preverjanje stanja cevovoda. Repozitorij je `barbulovics1/kockitsa`, osnovna veja za PR je vedno `main` v tem
-repozitoriju (ne `MikiTsa/kockitsa`).
+`.mcp.json` vsebuje dva strežnika; žetona in gesla v datoteki ni, prebereta se iz okoljskih spremenljivk:
+
+- **github** – oddaljeni strežnik GitHub MCP (`GITHUB_PERSONAL_ACCESS_TOKEN`). Uporabljaj ga za issueje, pull requeste
+  in stanje cevovoda. Repozitorij je `barbulovics1/kockitsa`, osnovna veja za PR je vedno `main` v tem repozitoriju
+  (ne `MikiTsa/kockitsa`).
+- **kockitsa** – lasten strežnik iz `mcp-server/` (`KOCKITSA_URL`, `KOCKITSA_AGENT_EMAIL`, `KOCKITSA_AGENT_PASSWORD`).
+  Z njim uporabljaš aplikacijo kot prodajalec »Agent«: iskanje oglasov in kompletov, oddaja in umik oglasa. Pred uporabo
+  mora teči backend. Za preverjanje delovanja aplikacije uporabi ta strežnik, ne neposrednih poizvedb v bazo.

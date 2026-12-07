@@ -7,6 +7,16 @@
         "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}",
         "X-MCP-Toolsets": "repos,issues,pull_requests,actions"
       }
+    },
+    "kockitsa": {
+      "type": "stdio",
+      "command": ".venv/bin/python",
+      "args": ["mcp-server/server.py"],
+      "env": {
+        "KOCKITSA_URL": "${KOCKITSA_URL:-http://127.0.0.1:8000}",
+        "KOCKITSA_AGENT_EMAIL": "${KOCKITSA_AGENT_EMAIL}",
+        "KOCKITSA_AGENT_PASSWORD": "${KOCKITSA_AGENT_PASSWORD}"
+      }
     }
   }
 }
