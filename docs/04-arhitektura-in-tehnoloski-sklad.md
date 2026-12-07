@@ -12,7 +12,7 @@
 
 ### Komunikacija med deli sistema
 
-- **Brskalnik → backend:** zahtevki HTTP s funkcijo `fetch`, podatki v obliki JSON (REST API). Primeri: `POST /listings` (oddaja oglasa), `POST /listings/{id}/approve` (odobritev), `POST /listings/{id}/reserve` (rezervacija).
+- **Brskalnik → backend:** zahtevki HTTP s funkcijo `fetch`, podatki v obliki JSON (REST API). Primeri: `GET /listings?theme=Icons&condition=new&max_price=60` (filtriranje objavljenih oglasov), `POST /listings` (oddaja oglasa), `POST /listings/{id}/approve` (odobritev), `POST /listings/{id}/reserve` (rezervacija).
 - **Backend → podatkovna baza:** poizvedbe SQL prek knjižnice psycopg.
 - Frontend do podatkovne baze nikoli ne dostopa neposredno.
 

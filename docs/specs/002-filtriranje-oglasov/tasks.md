@@ -37,7 +37,7 @@ Načrt: [plan.md](plan.md)
 - [x] **T7** – Testi Vitest za začetno stran
   - Datoteke: `tests/frontend/oglasi.test.js` (nova; uporabi `naloziStran` iz `stran.js`)
   - Končano, ko: osem testov iz plan.md (SK-1–SK-6, SK-8) obstaja in `npm test` je zelen.
-- [ ] **T8** – Posodobitev dokumentacije
+- [x] **T8** – Posodobitev dokumentacije
   - Datoteke: `docs/05-uporabniske-zgodbe.md` (US-17 in vrstica v »Pregled«), `docs/06-wireframes.md` (besedilo WF-01,
     slika ostane nespremenjena), `docs/04-arhitektura-in-tehnoloski-sklad.md` (primer `GET /listings?…`)
   - Končano, ko: US-17 vsebuje zgodbo, vlogo, povezavo na spec.md in vseh osem sprejemnih kriterijev; opis WF-01 omenja
