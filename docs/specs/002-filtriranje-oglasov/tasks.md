@@ -13,7 +13,7 @@ Načrt: [plan.md](plan.md)
   - Datoteke: `backend/main.py` (skill `nova-api-tocka`)
   - Končano, ko: točka brez prijave vrne seznam nizov `SELECT DISTINCT s.theme … WHERE l.status = 'approved' ORDER BY s.theme`;
     `ruff check .` je uspešen.
-- [ ] **T3** – Testi pytest za filtre in teme
+- [x] **T3** – Testi pytest za filtre in teme
   - Datoteke: `tests/test_filtri.py` (nova; skill `pisanje-testov`)
   - Končano, ko: enajst testov iz plan.md (SK-2, SK-3, SK-4, SK-7, SK-8) obstaja in `pytest` je zelen.
 - [ ] **T4** – Slog obrazca s filtri
