@@ -107,7 +107,8 @@ Projekt je pripravljen za delo s kodirnim agentom **Claude Code** (model Claude 
 | `.claude/skills/nova-api-tocka/` | postopek za dodajanje končne točke API |
 | `.claude/skills/pisanje-testov/` | konvencije za teste pytest in Vitest |
 | `.claude/skills/specifikacija/` | tok spec → plan → tasks s predlogama |
-| `.mcp.json` | strežnik GitHub MCP (repozitorij, PR, issues, Actions); žeton iz okoljske spremenljivke |
+| `.mcp.json` | strežnika MCP: GitHub (repozitorij, PR, issues, Actions) in lasten `kockitsa`; poverilnice iz okoljskih spremenljivk |
+| `mcp-server/` | lasten strežnik MCP za uporabo aplikacije (orodja, viri, zagon: [mcp-server/README.md](mcp-server/README.md)) |
 | `docs/specs/NNN-ime/` | specifikacije funkcionalnosti (`spec.md`, `plan.md`, `tasks.md`) |
 
 Lokalne nastavitve posameznika (`.claude/settings.local.json`) niso v repozitoriju.
