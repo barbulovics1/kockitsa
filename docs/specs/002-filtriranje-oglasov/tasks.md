@@ -34,7 +34,7 @@ Načrt: [plan.md](plan.md)
     »Počisti filtre« izprazni polja, nastavi `filters = {}` in naloži vse oglase; prazen filtriran seznam prikaže
     »Noben oglas ne ustreza izbranim filtrom.«, prazen nefiltriran ostane »Ni objavljenih oglasov.«; rezervacija znova
     naloži seznam z istimi filtri; `npm run lint` je uspešen.
-- [ ] **T7** – Testi Vitest za začetno stran
+- [x] **T7** – Testi Vitest za začetno stran
   - Datoteke: `tests/frontend/oglasi.test.js` (nova; uporabi `naloziStran` iz `stran.js`)
   - Končano, ko: osem testov iz plan.md (SK-1–SK-6, SK-8) obstaja in `npm test` je zelen.
 - [ ] **T8** – Posodobitev dokumentacije
