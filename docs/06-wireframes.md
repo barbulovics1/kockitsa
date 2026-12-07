@@ -4,7 +4,7 @@
 
 ![Wireframe strani Objavljeni oglasi](wireframes/WF-01-objavljeni-oglasi.png)
 
-Začetna stran rešitve. Prikazuje seznam oglasov s statusom »objavljen«, ki je viden tudi brez prijave. Gumb »Rezerviraj« je prikazan samo prijavljenemu kupcu (US-07); po rezervaciji se kupcu prikaže e-poštni naslov prodajalca (US-08). Število ob »Moja iskanja« v meniju opozarja na iskanja z ujemajočimi oglasi (US-14).
+Začetna stran rešitve. Prikazuje seznam oglasov s statusom »objavljen«, ki je viden tudi brez prijave. Nad seznamom je obrazec s filtri po temi, stanju ter najnižji in najvišji ceni z gumboma »Filtriraj« in »Počisti filtre« (US-17); slika obrazca še ne prikazuje. Gumb »Rezerviraj« je prikazan samo prijavljenemu kupcu (US-07); po rezervaciji se kupcu prikaže e-poštni naslov prodajalca (US-08). Število ob »Moja iskanja« v meniju opozarja na iskanja z ujemajočimi oglasi (US-14).
 
 ## WF-02 – Oddaja oglasa (pogled prodajalca)
 

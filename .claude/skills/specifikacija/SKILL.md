@@ -29,7 +29,9 @@ Za vsako nalogo po vrsti:
 1. Implementiraj (za končne točke uporabi skill `nova-api-tocka`, za teste `pisanje-testov`).
 2. Pri nalogi **[potrditev]** pokaži spremembo in počakaj na potrditev.
 3. Poženi teste, ki se nanašajo na nalogo; ko so zeleni, nalogo v `tasks.md` označi z `[x]`.
-4. Po vsaki zaključeni nalogi kratek commit (`feat: …`, `test: …`).
+4. Po vsaki zaključeni nalogi kratek commit (`feat: …`, `test: …`). Če sta dve nalogi v isti datoteki narejeni
+   skupaj, ju commitaj skupaj z enim commitom in obe označi z `[x]`. Sprememb ene datoteke ne deli umetno na več
+   commitov z ukazoma `git hash-object` in `git update-index`.
 
 Na koncu poženi celoten nabor (`ruff check . && npm run lint && pytest && npm test`) in uporabniku povzemi,
 kaj je narejeno in kaj mora preveriti ročno.

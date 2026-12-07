@@ -6,7 +6,7 @@ from typing import Literal
 import bcrypt
 import psycopg
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.staticfiles import StaticFiles
 from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
@@ -146,7 +146,16 @@ def search_sets(q: str = ""):
 
 
 @app.get("/listings")
-def approved_listings():
+def approved_listings(
+    theme: str | None = None,
+    condition: Literal["sealed", "new", "used"] | None = None,
+    min_price: Decimal | None = Query(None, gt=0, max_digits=10, decimal_places=2),
+    max_price: Decimal | None = Query(None, gt=0, max_digits=10, decimal_places=2),
+):
+    if min_price is not None and max_price is not None and min_price > max_price:
+        raise HTTPException(422, "Najnižja cena ne sme biti višja od najvišje.")
+    theme = theme or None
+    # neizpolnjen filter (None) izklopi svoj pogoj, zato je poizvedba ena sama in brez sestavljanja niza
     with connect() as conn:
         return conn.execute(
             "SELECT l.id, s.set_number, s.name AS set_name, s.theme, l.condition, l.price, u.name AS seller_name "
@@ -154,8 +163,26 @@ def approved_listings():
             "JOIN sets s ON s.id = l.set_id "
             "JOIN users u ON u.id = l.seller_id "
             "WHERE l.status = 'approved' "
-            "ORDER BY l.created_at DESC"
+            "AND (%s::text IS NULL OR s.theme = %s) "
+            "AND (%s::text IS NULL OR l.condition = %s) "
+            "AND (%s::numeric IS NULL OR l.price >= %s) "
+            "AND (%s::numeric IS NULL OR l.price <= %s) "
+            "ORDER BY l.created_at DESC",
+            (theme, theme, condition, condition, min_price, min_price, max_price, max_price),
         ).fetchall()
+
+
+@app.get("/listings/themes")
+def listing_themes():
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT DISTINCT s.theme "
+            "FROM listings l "
+            "JOIN sets s ON s.id = l.set_id "
+            "WHERE l.status = 'approved' "
+            "ORDER BY s.theme"
+        ).fetchall()
+    return [row["theme"] for row in rows]
 
 
 @app.post("/listings", status_code=201)

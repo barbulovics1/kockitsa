@@ -20,6 +20,7 @@
 | US-14 | 7 – Iskanje kompleta z ujemanjem oglasov | kupec |
 | US-15 | 7 – Iskanje kompleta z ujemanjem oglasov | kupec |
 | US-16 | 2 – Oddaja oglasa v pregled | prodajalec |
+| US-17 | 10 – Filtriranje oglasov | vsi obiskovalci |
 
 ## US-01 – Registracija
 
@@ -258,3 +259,22 @@ Acceptance criteria:
 6. Umika ni mogoče razveljaviti; umaknjenega oglasa ni mogoče odobriti, rezervirati ali znova umakniti – tak zahtevek backend zavrne.
 7. Oglasa s statusom »rezerviran«, »prodan« ali »zavrnjen« ni mogoče umakniti; backend zahtevek zavrne s sporočilom »Oglas ne obstaja ali dejanje ni dovoljeno«. Rezerviran oglas mora prodajalec najprej sprostiti.
 8. Oglas lahko umakne samo prodajalec, ki ga je oddal; zahtevek drugega prodajalca, kupca ali administratorja backend zavrne.
+
+## US-17 – Filtriranje oglasov
+
+> **Kot** obiskovalec **želim** objavljene oglase filtrirati po temi kompleta, stanju in ceni, **da** hitro najdem komplete, ki me zanimajo, in mi ni treba pregledovati celotnega seznama.
+
+- **Povezana funkcionalnost:** 10 – Filtriranje oglasov
+- **Uporabniška vloga:** vsi obiskovalci (neprijavljeni, kupec, prodajalec)
+- **Specifikacija:** [docs/specs/002-filtriranje-oglasov/spec.md](specs/002-filtriranje-oglasov/spec.md)
+
+Acceptance criteria:
+
+1. Nad seznamom »Objavljeni oglasi« je obrazec s filtri: tema (izbira), stanje (izbira: vsa, zapečaten, nov, rabljen), najnižja cena in najvišja cena ter gumba »Filtriraj« in »Počisti filtre«.
+2. Izbira teme ponuja samo teme, za katere obstaja vsaj en objavljen oglas, razvrščene po abecedi, in možnost »Vse teme«.
+3. Po kliku na »Filtriraj« seznam prikaže samo objavljene oglase, ki ustrezajo vsem izpolnjenim filtrom hkrati; prazni filtri ne omejujejo seznama. Meji cene sta vključni.
+4. Če nobeden oglas ne ustreza filtrom, se prikaže sporočilo »Noben oglas ne ustreza izbranim filtrom.«
+5. Gumb »Počisti filtre« izprazni vsa polja in znova prikaže vse objavljene oglase.
+6. Cena mora biti število, večje od 0; če je najnižja cena višja od najvišje, se seznam ne filtrira in prikaže se sporočilo »Najnižja cena ne sme biti višja od najvišje.«
+7. Filtriranje izvede backend prek obstoječe končne točke za objavljene oglase, da ga lahko uporabljajo tudi drugi odjemalci (npr. MCP strežnik). Neveljavne vrednosti filtrov (neznano stanje, cena ≤ 0, najnižja cena višja od najvišje) backend zavrne.
+8. Filtrirani seznam vsebuje samo oglase s statusom »objavljen«; gumb »Rezerviraj« za kupca deluje enako kot na nefiltriranem seznamu.
