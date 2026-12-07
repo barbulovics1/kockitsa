@@ -12,6 +12,27 @@
         <div class="panel" id="reserved" hidden></div>
         <div class="panel">
             <h2>Objavljeni oglasi</h2>
+            <form class="filters" id="filters">
+                <label>Tema
+                    <select name="theme"><option value="">Vse teme</option></select>
+                </label>
+                <label>Stanje
+                    <select name="condition">
+                        <option value="">Vsa</option>
+                        <option value="sealed">zapečaten</option>
+                        <option value="new">nov</option>
+                        <option value="used">rabljen</option>
+                    </select>
+                </label>
+                <label>Najnižja cena (€)
+                    <input type="number" name="min_price" min="0.01" step="0.01">
+                </label>
+                <label>Najvišja cena (€)
+                    <input type="number" name="max_price" min="0.01" step="0.01">
+                </label>
+                <button type="submit" class="btn small">Filtriraj</button>
+                <button type="button" class="btn ghost small" id="clear">Počisti filtre</button>
+            </form>
             <table>
                 <thead><tr><th>Komplet</th><th>Tema</th><th>Stanje</th><th>Cena</th><th>Prodajalec</th><th></th></tr></thead>
                 <tbody id="listings"></tbody>
@@ -44,7 +65,21 @@
             load();
         }
 
+        // izbira tem ponuja samo teme objavljenih oglasov; izbrana tema ostane, če je še na voljo
+        async function loadThemes() {
+            const { ok, data } = await api("GET", "/listings/themes");
+            if (!ok) {
+                return;
+            }
+            const select = document.querySelector("#filters [name=theme]");
+            const selected = select.value;
+            select.replaceChildren(el("option", { value: "", textContent: "Vse teme" }),
+                ...data.map((theme) => el("option", { value: theme, textContent: theme })));
+            select.value = data.includes(selected) ? selected : "";
+        }
+
         async function load() {
+            loadThemes();
             const buyer = (await currentUser)?.role === "buyer";
             const { ok, data } = await api("GET", "/listings");
             if (!ok) {

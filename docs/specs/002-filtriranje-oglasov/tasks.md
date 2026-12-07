@@ -20,7 +20,7 @@ Načrt: [plan.md](plan.md)
   - Datoteke: `frontend/style.css`
   - Končano, ko: razred `.filters` postavi polja in gumba vodoravno s prelomom na ozkem zaslonu (`flex-wrap`),
     oznake so oblikovane kot pri `.form label`.
-- [ ] **T5** – Obrazec s filtri in seznam tem na začetni strani
+- [x] **T5** – Obrazec s filtri in seznam tem na začetni strani
   - Datoteke: `frontend/index.html`
   - Končano, ko: med `<h2>Objavljeni oglasi</h2>` in tabelo je `<form class="filters" id="filters">` s poljema za temo
     (»Vse teme« + teme iz `GET /listings/themes`, izbira se ohrani, če je tema še na voljo) in stanje (»Vsa«, zapečaten,
