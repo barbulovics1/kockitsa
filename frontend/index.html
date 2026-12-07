@@ -12,7 +12,7 @@
         <div class="panel" id="reserved" hidden></div>
         <div class="panel">
             <h2>Objavljeni oglasi</h2>
-            <form class="filters" id="filters">
+            <form class="filters" id="filters" novalidate>
                 <label>Tema
                     <select name="theme"><option value="">Vse teme</option></select>
                 </label>
@@ -78,12 +78,47 @@
             select.value = data.includes(selected) ? selected : "";
         }
 
+        // uveljavljeni filtri (samo izpolnjena polja); load() jih uporabi tudi po rezervaciji
+        let filters = {};
+        const form = document.getElementById("filters");
+
+        function filterError(values) {
+            const prices = [values.min_price, values.max_price].filter((price) => price !== "");
+            const badInput = [...form.querySelectorAll("input")].some((input) => input.validity.badInput);
+            if (badInput || prices.some((price) => !(Number(price) > 0))) {
+                return "Cena mora biti število, večje od 0.";
+            }
+            if (prices.length === 2 && Number(values.min_price) > Number(values.max_price)) {
+                return "Najnižja cena ne sme biti višja od najvišje.";
+            }
+            return null;
+        }
+
+        form.onsubmit = (event) => {
+            event.preventDefault();
+            const values = Object.fromEntries(new FormData(form));
+            const error = filterError(values);
+            if (error) {
+                return toast(error, true);
+            }
+            filters = Object.fromEntries(Object.entries(values).filter(([, value]) => value !== ""));
+            load();
+        };
+
+        document.getElementById("clear").onclick = () => {
+            form.reset();
+            filters = {};
+            load();
+        };
+
         async function load() {
             loadThemes();
             const buyer = (await currentUser)?.role === "buyer";
-            const { ok, data } = await api("GET", "/listings");
+            const filtered = Object.keys(filters).length > 0;
+            const query = new URLSearchParams(filters).toString();
+            const { ok, data } = await api("GET", query ? `/listings?${query}` : "/listings");
             if (!ok) {
-                return toast(errorText(data, "Oglasov ni mogoče naložiti."), true);
+                return toast(errorText(data, filtered ? "Filtri niso veljavni." : "Oglasov ni mogoče naložiti."), true);
             }
             const tbody = document.getElementById("listings");
             tbody.replaceChildren(...data.map((l) => el("tr", {},
@@ -94,7 +129,8 @@
                 el("td", { textContent: l.seller_name }),
                 el("td", {}, buyer ? el("button", { className: "btn small", textContent: "Rezerviraj", onclick: () => reserve(l.id) }) : ""))));
             if (!data.length) {
-                tbody.append(el("tr", {}, el("td", { colSpan: 6, className: "empty", textContent: "Ni objavljenih oglasov." })));
+                const text = filtered ? "Noben oglas ne ustreza izbranim filtrom." : "Ni objavljenih oglasov.";
+                tbody.append(el("tr", {}, el("td", { colSpan: 6, className: "empty", textContent: text })));
             }
         }
 

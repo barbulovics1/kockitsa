@@ -26,7 +26,7 @@ Načrt: [plan.md](plan.md)
     (»Vse teme« + teme iz `GET /listings/themes`, izbira se ohrani, če je tema še na voljo) in stanje (»Vsa«, zapečaten,
     nov, rabljen), poljema za najnižjo in najvišjo ceno (`type="number" min="0.01" step="0.01"`) ter gumboma
     »Filtriraj« in »Počisti filtre«; teme se naložijo ob nalaganju strani in v `load()`.
-- [ ] **T6** – Filtriranje, preverjanje cen in čiščenje filtrov
+- [x] **T6** – Filtriranje, preverjanje cen in čiščenje filtrov
   - Datoteke: `frontend/index.html`
   - Končano, ko: »Filtriraj« preveri ceni (»Cena mora biti število, večje od 0.«, »Najnižja cena ne sme biti višja od
     najvišje.« – toast z napako, brez klica API), nastavi `filters` in pokliče `load()`, ki pošlje samo izpolnjene
