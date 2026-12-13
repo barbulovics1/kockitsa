@@ -45,4 +45,6 @@ FILTER_REGEX_EXCLUDE: (node_modules/|\.venv/|dist/|coverage-|megalinter-reports/
 
 GITHUB_COMMENT_REPORTER: true
 SHOW_ELAPSED_TIME: true
+# Linterji tečejo zaporedno: vzporedno nameščanje npm in Semgrep presežeta pomnilnik izvajalnika
+PARALLEL: false
 FLAVOR_SUGGESTIONS: false
