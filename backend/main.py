@@ -88,7 +88,7 @@ def register(data: RegisterIn):
                 (data.name, data.email, password_hash, data.role),
             )
     except psycopg.errors.UniqueViolation:
-        raise HTTPException(409, "Račun s tem e-poštnim naslovom že obstaja")
+        raise HTTPException(409, "Račun s tem e-poštnim naslovom že obstaja") from None
 
 
 @app.post("/login")
@@ -197,7 +197,7 @@ def create_listing(listing: ListingIn, request: Request):
                 (listing.set_id, seller_id, listing.condition, listing.price, listing.description or None),
             ).fetchone()
     except psycopg.errors.ForeignKeyViolation:
-        raise HTTPException(404, "Komplet ni v katalogu")
+        raise HTTPException(404, "Komplet ni v katalogu") from None
 
 
 @app.get("/my/listings")
@@ -332,9 +332,9 @@ def create_search(search: SearchIn, request: Request):
                 (buyer_id, search.set_id, search.max_price, search.conditions),
             ).fetchone()
     except psycopg.errors.UniqueViolation:
-        raise HTTPException(409, "Za ta komplet že imate aktivno iskanje")
+        raise HTTPException(409, "Za ta komplet že imate aktivno iskanje") from None
     except psycopg.errors.ForeignKeyViolation:
-        raise HTTPException(404, "Komplet ni v katalogu")
+        raise HTTPException(404, "Komplet ni v katalogu") from None
 
 
 @app.get("/my/searches")

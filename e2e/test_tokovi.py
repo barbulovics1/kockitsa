@@ -42,7 +42,9 @@ def test_prodajalec_odda_oglas_in_ga_najde_med_svojimi(page: Page, api):
     page.get_by_role("button", name="Oddaj v pregled").click()
     expect(page.locator("#toast")).to_have_text("Oglas je oddan v pregled.")
 
+    # Počakamo, da se nova stran naloži, šele nato jo osvežimo
     page.get_by_role("link", name="Moji oglasi").click()
+    page.wait_for_url("**/moji-oglasi.html")
     page.reload()
     vrstica = page.locator("#mine tr", has_text="Galaxy Explorer")
     expect(vrstica).to_contain_text("v pregledu")
@@ -72,7 +74,9 @@ def test_odobritev_rezervacija_in_potrditev_prodaje(page: Page, api):
     page.goto("/moji-oglasi.html")
     vrstica = page.locator("#mine tr", has_text="Medieval Castle")
     expect(vrstica).to_contain_text("ana@e2e.si")
-    vrstica.get_by_role("button", name="Potrdi prodajo").click()
+    # Počakamo na odgovor strežnika, sicer reload prekine zahtevek za potrditev prodaje
+    with page.expect_response(lambda odgovor: odgovor.request.method != "GET"):
+        vrstica.get_by_role("button", name="Potrdi prodajo").click()
     page.reload()
     expect(page.locator("#mine tr", has_text="Medieval Castle")).to_contain_text("prodan")
 

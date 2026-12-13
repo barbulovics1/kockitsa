@@ -1,0 +1,50 @@
+# Konfiguracija MegaLinter (https://megalinter.io/latest/configuration/)
+
+# analiziraj samo datoteke, spremenjene glede na main
+VALIDATE_ALL_CODEBASE: false
+DEFAULT_BRANCH: main
+APPLY_FIXES: none
+
+ENABLE_LINTERS:
+  # kakovost kode: backend (Python) in frontend (JavaScript)
+  - PYTHON_RUFF
+  - JAVASCRIPT_ES
+  # podvojena koda
+  - COPYPASTE_JSCPD
+  # varnost kode in odvisnosti
+  - REPOSITORY_SEMGREP
+  - REPOSITORY_TRIVY
+
+# Ruff uporabi pravila iz pyproject.toml (napake, kompleksnost, prazen except)
+PYTHON_RUFF_CONFIG_FILE: pyproject.toml
+
+# ESLint uporabi eslint.config.js; konfiguracija potrebuje paketa @eslint/js in globals
+JAVASCRIPT_ES_CONFIG_FILE: eslint.config.js
+# MegaLinter naj uporabi ESLint in vtičnike iz projekta (node_modules),
+# ker vgrajeni ESLint ne najde paketov, ki jih uvaža eslint.config.js
+JAVASCRIPT_ES_PRE_COMMANDS:
+  - command: npm ci --include=dev --no-audit --no-fund
+    cwd: workspace
+    continue_if_failed: false
+JAVASCRIPT_ES_CLI_EXECUTABLE: node_modules/.bin/eslint
+
+# prag in izločene mape so v .jscpd.json
+COPYPASTE_JSCPD_CONFIG_FILE: .jscpd.json
+
+# varnostna pravila za Python, JavaScript in OWASP Top 10 ter lastna pravila za bližnjice agentov
+REPOSITORY_SEMGREP_RULESETS:
+  - p/python
+  - p/javascript
+  - p/owasp-top-ten
+  - .semgrep/agentne-bliznjice.yml
+
+# znane ranljivosti v odvisnostih (requirements*.txt in package-lock.json)
+REPOSITORY_TRIVY_ARGUMENTS: --scanners vuln --severity HIGH,CRITICAL
+
+FILTER_REGEX_EXCLUDE: (node_modules/|\.venv/|dist/|coverage-|megalinter-reports/|test-results/|e2e-rezultati/)
+
+GITHUB_COMMENT_REPORTER: true
+SHOW_ELAPSED_TIME: true
+# Linterji tečejo zaporedno: vzporedno nameščanje npm in Semgrep presežeta pomnilnik izvajalnika
+PARALLEL: false
+FLAVOR_SUGGESTIONS: false

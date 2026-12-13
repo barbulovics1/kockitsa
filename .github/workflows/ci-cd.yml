@@ -11,10 +11,10 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Namestitev Pythona
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
           cache: pip
@@ -27,7 +27,7 @@ jobs:
         run: ruff check .
 
       - name: Namestitev Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -42,10 +42,10 @@ jobs:
     name: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Namestitev Pythona
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
           cache: pip
@@ -68,7 +68,7 @@ jobs:
           rsync -a --exclude __pycache__ backend frontend db seed requirements.txt Dockerfile dist/
 
       - name: Shranjevanje artefakta
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: kockitsa-app
           path: dist/
@@ -80,7 +80,7 @@ jobs:
         run: docker save kockitsa:${{ github.sha }} | gzip > kockitsa-slika.tar.gz
 
       - name: Shranjevanje Docker slike kot artefakt
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: kockitsa-slika
           path: kockitsa-slika.tar.gz
@@ -106,10 +106,10 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql://kockitsa:kockitsa@localhost:5432/kockitsa_test
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Namestitev Pythona
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
           cache: pip
@@ -122,7 +122,7 @@ jobs:
         run: pytest --cov=backend --cov-report=xml --cov-report=html:coverage-backend
 
       - name: Namestitev Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -135,7 +135,7 @@ jobs:
 
       - name: Shranjevanje poročila o pokritosti
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: porocilo-pokritosti
           path: |
@@ -167,10 +167,10 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql://kockitsa:kockitsa@localhost:5432/kockitsa_test
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Namestitev Pythona
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
           cache: pip
@@ -188,7 +188,7 @@ jobs:
       - name: Shranjevanje videoposnetkov neuspelih testov
         id: posnetki
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-videoposnetki
           path: e2e-rezultati/
@@ -196,7 +196,7 @@ jobs:
 
       - name: Komentar z videoposnetki na PR
         if: failure() && steps.posnetki.outputs.artifact-url
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           POVEZAVA: ${{ steps.posnetki.outputs.artifact-url }}
           IZVEDBA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -229,7 +229,7 @@ jobs:
       SLIKA: ghcr.io/${{ github.repository_owner }}/kockitsa
     steps:
       - name: Prenos Docker slike iz joba build
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: kockitsa-slika
 

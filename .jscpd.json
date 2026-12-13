@@ -1,0 +1,19 @@
+{
+  "threshold": 5,
+  "minTokens": 50,
+  "reporters": ["console"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/venv/**",
+    "**/__pycache__/**",
+    "**/dist/**",
+    "**/coverage-backend/**",
+    "**/coverage-frontend/**",
+    "**/megalinter-reports/**",
+    "**/test-results/**",
+    "**/e2e-rezultati/**",
+    "**/package-lock.json",
+    "**/.git/**"
+  ]
+}

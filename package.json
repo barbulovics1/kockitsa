@@ -6,7 +6,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "lint": "eslint frontend",
+    "lint": "eslint frontend tests vitest.config.js eslint.config.js",
     "test": "vitest run"
   },
   "repository": {

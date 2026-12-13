@@ -29,3 +29,7 @@ coverage-frontend/
 # Rezultati testov E2E
 test-results/
 e2e-rezultati/
+
+# Poročila MegaLinter
+megalinter-reports/
+mega-linter.log

@@ -1,0 +1,61 @@
+rules:
+  - id: prazen-except
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Prazen except (samo pass) tiho pogoltne napako. Napako obravnavajte, zapišite v dnevnik
+      ali jo posredujte naprej.
+    pattern-either:
+      - pattern: |
+          try:
+              ...
+          except $E:
+              pass
+      - pattern: |
+          try:
+              ...
+          except:
+              pass
+      - pattern: |
+          try:
+              ...
+          except $E as $N:
+              pass
+
+  - id: nedokoncana-implementacija
+    languages: [python]
+    severity: ERROR
+    message: >-
+      NotImplementedError pomeni nedokončano implementacijo. Funkcijo dokončajte ali jo odstranite.
+    pattern-either:
+      - pattern: raise NotImplementedError
+      - pattern: raise NotImplementedError(...)
+
+  - id: preskocen-test-pytest
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Preskočen test (pytest.skip ali @pytest.mark.skip) ne preverja ničesar. Test popravite ali odstranite.
+    pattern-either:
+      - pattern: pytest.skip(...)
+      - pattern: |
+          @pytest.mark.skip(...)
+          def $F(...):
+              ...
+      - pattern: |
+          @pytest.mark.skip
+          def $F(...):
+              ...
+
+  - id: izoliran-ali-preskocen-test-js
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      test.only / test.skip (ali describe/it) izolira ali preskoči teste, zato del testov ne teče.
+    pattern-either:
+      - pattern: test.only(...)
+      - pattern: test.skip(...)
+      - pattern: describe.only(...)
+      - pattern: describe.skip(...)
+      - pattern: it.only(...)
+      - pattern: it.skip(...)

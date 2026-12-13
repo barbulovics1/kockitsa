@@ -3,8 +3,17 @@ line-length = 120
 target-version = "py313"
 
 [tool.ruff.lint]
-# E/F = osnovne napake, I = vrstni red uvozov, UP = zastarela sintaksa
-select = ["E", "F", "I", "UP"]
+# E/F = osnovne napake, I = vrstni red uvozov, UP = zastarela sintaksa,
+# B = verjetne napake (bugbear), C90 = prekompleksne funkcije, SIM/PIE = nepotrebna koda,
+# S110/S112 = prazen except (pass/continue), BLE001 = lovljenje vseh izjem
+select = ["E", "F", "I", "UP", "B", "C90", "SIM", "PIE", "S110", "S112", "BLE001"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI parametre poizvedbe opiše s Query(...) v privzeti vrednosti
+extend-immutable-calls = ["fastapi.Query"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
