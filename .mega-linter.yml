@@ -48,3 +48,5 @@ SHOW_ELAPSED_TIME: true
 # Linterji tečejo zaporedno: vzporedno nameščanje npm in Semgrep presežeta pomnilnik izvajalnika
 PARALLEL: false
 FLAVOR_SUGGESTIONS: false
+# Semgrep v eni niti: manj pomnilnika, prepreči občasni sesutje »Failed to allocate signal stack«
+REPOSITORY_SEMGREP_ARGUMENTS: --jobs 1
