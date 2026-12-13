@@ -20,9 +20,13 @@ PYTHON_RUFF_CONFIG_FILE: pyproject.toml
 
 # ESLint uporabi eslint.config.js; konfiguracija potrebuje paketa @eslint/js in globals
 JAVASCRIPT_ES_CONFIG_FILE: eslint.config.js
+# MegaLinter naj uporabi ESLint in vtičnike iz projekta (node_modules),
+# ker vgrajeni ESLint ne najde paketov, ki jih uvaža eslint.config.js
 JAVASCRIPT_ES_PRE_COMMANDS:
   - command: npm ci --no-audit --no-fund
     cwd: workspace
+    continue_if_failed: false
+JAVASCRIPT_ES_CLI_EXECUTABLE: node_modules/.bin/eslint
 
 # prag in izločene mape so v .jscpd.json
 COPYPASTE_JSCPD_CONFIG_FILE: .jscpd.json

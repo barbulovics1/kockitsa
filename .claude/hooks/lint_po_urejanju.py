@@ -30,6 +30,8 @@ else:
     sys.exit(0)
 
 try:
+    # Ukaz je seznam s fiksnim programom (ruff/eslint), brez shell=True, zato vrivanje ukazov ni mogoče
+    # nosemgrep
     rezultat = subprocess.run(ukaz, cwd=projekt, capture_output=True, text=True, timeout=60)
 except FileNotFoundError:
     print(f"Linter ni nameščen: {ukaz[0]}. Glej ukaze za namestitev v AGENTS.md.", file=sys.stderr)
