@@ -1,0 +1,69 @@
+name: Snyk Agent Scan
+
+# Teče samo ob PR na main, ko se spremenijo nastavitve agenta
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "**/SKILL.md"
+      - ".claude/**"
+      - ".mcp.json"
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - ".github/workflows/agent-scan.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  agent-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Namestitev Pythona
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+
+      - name: Namestitev Snyk Agent Scan
+        run: pip install snyk-agent-scan
+
+      # Izrecno navedene datoteke in mape. Brez --dangerously-run-mcp-servers,
+      # zato se MCP strežniki iz .mcp.json ne zaženejo samodejno.
+      - name: Pregled nastavitev agenta
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          set -o pipefail
+          snyk-agent-scan scan --ci .mcp.json .claude/skills < /dev/null 2>&1 | tee agent-scan.txt
+
+      - name: Komentar z rezultatom na PR
+        if: success() || failure()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          IZID: ${{ job.status }}
+          IZVEDBA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const fs = require("fs");
+            let izpis = fs.existsSync("agent-scan.txt") ? fs.readFileSync("agent-scan.txt", "utf8") : "Ni izpisa.";
+            if (izpis.length > 60000) izpis = izpis.slice(-60000);
+            const naslov = process.env.IZID === "success"
+              ? "### Snyk Agent Scan: brez težav"
+              : "### Snyk Agent Scan: najdene težave";
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: [
+                naslov,
+                "Pregledano: `.mcp.json`, `.claude/skills` (MCP strežniki se niso zagnali).",
+                "```",
+                izpis.trim(),
+                "```",
+                `Dnevnik izvedbe: ${process.env.IZVEDBA}`,
+              ].join("\n"),
+            });
